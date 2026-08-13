@@ -1,5 +1,12 @@
 import * as THREE from
     "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
+import {
+    playerData,
+    addMoney,
+    spendMoney,
+    increaseSkill,
+    addLifeEvent
+} from "./game/player.js";
 
 const container = document.getElementById("game-container");
 
@@ -344,6 +351,27 @@ function animate() {
         camera
     );
 }
+
+function updateHUD() {
+
+    const info = document.getElementById("player-info");
+
+    info.innerHTML = `
+        👤 ${playerData.name}
+        <br>
+        🎂 Age: ${playerData.age}
+        <br>
+        💰 Money: GH₵${playerData.money}
+        <br>
+        ❤️ Health: ${playerData.health}
+        <br>
+        ⚡ Energy: ${playerData.energy}
+        <br>
+        🍔 Hunger: ${playerData.hunger}
+    `;
+}
+
+updateHUD();
 
 animate();
 
